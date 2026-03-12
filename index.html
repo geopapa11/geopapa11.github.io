@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Giorgos Papachristoudis — CTO & Co-Founder, Kubbly</title>
+  <meta name="description" content="Giorgos Papachristoudis — CTO & Co-Founder at Kubbly. Building next-gen conversational commerce. MIT PhD, 10+ years shipping ML at scale.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    /* ===== Variables ===== */
+    :root {
+      --bg: #FAFAF8;
+      --bg-alt: #F0EFEB;
+      --text: #1A1A18;
+      --text-secondary: #555550;
+      --text-tertiary: #9C9C96;
+      --accent: #2D5A27;
+      --accent-light: #3D7A35;
+      --accent-glow: rgba(45, 90, 39, 0.06);
+      --border: #E2E1DD;
+      --font-display: 'DM Serif Display', Georgia, serif;
+      --font-body: 'Instrument Sans', -apple-system, sans-serif;
+      --max-width: 720px;
+      --space-xs: 8px;
+      --space-sm: 16px;
+      --space-md: 32px;
+      --space-lg: 64px;
+      --space-xl: 96px;
+      --space-2xl: 140px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111110;
+        --bg-alt: #1A1A18;
+        --text: #EAEAE6;
+        --text-secondary: #A8A8A2;
+        --text-tertiary: #6B6B66;
+        --accent: #7ABF72;
+        --accent-light: #8FD487;
+        --accent-glow: rgba(122, 191, 114, 0.06);
+        --border: #2A2A26;
+      }
+    }
+
+    /* ===== Reset ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      font-size: 17px;
+      line-height: 1.7;
+      color: var(--text);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    a:hover { color: var(--accent-light); }
+
+    ::selection {
+      background: var(--accent);
+      color: var(--bg);
+    }
+
+    /* ===== Layout ===== */
+    .page {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ===== Intro Animation ===== */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .animate {
+      opacity: 0;
+      animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .animate-fade {
+      opacity: 0;
+      animation: fadeIn 0.8s ease forwards;
+    }
+
+    .animate-d1 { animation-delay: 0.05s; }
+    .animate-d2 { animation-delay: 0.15s; }
+    .animate-d3 { animation-delay: 0.3s; }
+    .animate-d4 { animation-delay: 0.45s; }
+    .animate-d5 { animation-delay: 0.6s; }
+    .animate-d6 { animation-delay: 0.75s; }
+
+    /* ===== Header / Nav ===== */
+    .nav {
+      padding: var(--space-md) 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-name {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: var(--space-md);
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      letter-spacing: 0.01em;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -3px;
+      left: 0;
+      width: 0;
+      height: 1.5px;
+      background: var(--accent);
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+    .nav-links a:hover::after { width: 100%; }
+
+    /* ===== Hero ===== */
+    .hero {
+      padding: var(--space-xl) 0 0;
+      text-align: center;
+    }
+
+    .hero-photo {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      overflow: hidden;
+      margin: 0 auto var(--space-md);
+      box-shadow:
+        0 4px 24px rgba(0, 0, 0, 0.08),
+        0 0 0 3px var(--bg),
+        0 0 0 4px var(--border);
+    }
+
+    .hero-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-name {
+      font-family: var(--font-display);
+      font-size: clamp(2.6rem, 6vw, 3.6rem);
+      font-weight: 400;
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      color: var(--text);
+      margin-bottom: var(--space-xs);
+    }
+
+    .hero-tagline {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      margin-bottom: var(--space-md);
+      letter-spacing: 0.01em;
+    }
+
+    .hero-tagline a {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-color: var(--border);
+      transition: text-decoration-color 0.2s, color 0.2s;
+    }
+
+    .hero-tagline a:hover {
+      text-decoration-color: var(--accent);
+    }
+
+    .hero-links {
+      display: flex;
+      gap: var(--space-md);
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: var(--space-sm);
+    }
+
+    .hero-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-tertiary);
+      transition: color 0.2s;
+    }
+
+    .hero-link:hover { color: var(--accent); }
+
+    .hero-link svg {
+      width: 17px;
+      height: 17px;
+      opacity: 0.5;
+      transition: opacity 0.2s;
+    }
+
+    .hero-link:hover svg { opacity: 1; }
+
+    /* ===== Manifesto / What drives me ===== */
+    .manifesto {
+      padding: var(--space-xl) 0 var(--space-lg);
+      text-align: left;
+    }
+
+    .manifesto-text {
+      font-size: 1.25rem;
+      line-height: 1.75;
+      color: var(--text);
+      font-weight: 400;
+      max-width: 640px;
+    }
+
+    .manifesto-text .highlight {
+      color: var(--accent);
+      font-family: var(--font-display);
+      font-style: italic;
+    }
+
+    .manifesto-sub {
+      font-size: 1rem;
+      line-height: 1.8;
+      color: var(--text-secondary);
+      margin-top: var(--space-sm);
+      max-width: 640px;
+    }
+
+    .manifesto-sub a {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-color: var(--border);
+      transition: text-decoration-color 0.2s, color 0.2s;
+    }
+
+    .manifesto-sub a:hover {
+      text-decoration-color: var(--accent);
+    }
+
+    /* ===== Divider ===== */
+    .divider {
+      width: 100%;
+      height: 1px;
+      background: var(--border);
+      margin: var(--space-lg) 0;
+    }
+
+    .divider-short {
+      width: 48px;
+      height: 1.5px;
+      background: var(--accent);
+      opacity: 0.3;
+      margin: var(--space-lg) 0;
+    }
+
+    /* ===== Section ===== */
+    .section { margin-bottom: var(--space-xl); }
+
+    .section-label {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 400;
+      color: var(--text);
+      margin-bottom: var(--space-md);
+      letter-spacing: -0.01em;
+    }
+
+    /* ===== Experience / Timeline ===== */
+    .timeline { display: flex; flex-direction: column; gap: 0; }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: var(--space-md);
+      padding: var(--space-md) 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .timeline-item:first-child { border-top: 1px solid var(--border); }
+
+    .timeline-date {
+      font-size: 0.84rem;
+      color: var(--text-tertiary);
+      padding-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .timeline-content h3 {
+      font-family: var(--font-body);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+
+    .timeline-org {
+      font-size: 0.88rem;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .timeline-desc {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    /* ===== Publications ===== */
+    .pub-list { display: flex; flex-direction: column; gap: 0; }
+
+    .pub-item {
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .pub-item:first-child { border-top: 1px solid var(--border); }
+
+    .pub-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 4px;
+      line-height: 1.5;
+    }
+
+    .pub-venue {
+      font-size: 0.84rem;
+      color: var(--accent);
+      font-style: italic;
+    }
+
+    .pub-year {
+      font-size: 0.82rem;
+      color: var(--text-tertiary);
+    }
+
+    /* ===== Education ===== */
+    .edu-item {
+      padding: var(--space-md) 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .edu-item:first-child { border-top: 1px solid var(--border); }
+
+    .edu-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .edu-school {
+      font-family: var(--font-body);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .edu-date {
+      font-size: 0.84rem;
+      color: var(--text-tertiary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .edu-detail {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    .edu-thesis {
+      font-size: 0.84rem;
+      color: var(--text-tertiary);
+      font-style: italic;
+      margin-top: 4px;
+    }
+
+    /* ===== Footer ===== */
+    .footer {
+      padding: var(--space-lg) 0 var(--space-md);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .footer-text {
+      font-size: 0.82rem;
+      color: var(--text-tertiary);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: var(--space-md);
+    }
+
+    .footer-links a {
+      font-size: 0.82rem;
+      color: var(--text-tertiary);
+    }
+
+    .footer-links a:hover { color: var(--accent); }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 600px) {
+      .hero { padding: var(--space-lg) 0 0; }
+
+      .hero-photo {
+        width: 120px;
+        height: 120px;
+      }
+
+      .hero-name {
+        font-size: 2.4rem;
+      }
+
+      .manifesto-text {
+        font-size: 1.1rem;
+      }
+
+      .timeline-item {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+
+      .nav-links { gap: var(--space-sm); }
+
+      .footer {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <!-- Nav -->
+    <nav class="nav animate animate-d1">
+      <a href="#" class="nav-name">GP</a>
+      <ul class="nav-links">
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#publications">Research</a></li>
+        <li><a href="#education">Education</a></li>
+      </ul>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-photo animate-fade animate-d2">
+        <img src="photo.jpg" alt="Giorgos Papachristoudis" onerror="this.parentElement.style.display='none'">
+      </div>
+      <h1 class="hero-name animate animate-d3">Giorgos Papachristoudis</h1>
+      <p class="hero-tagline animate animate-d4">CTO & Co-Founder at <a href="https://kubbly.ai/" target="_blank" rel="noopener">Kubbly</a> · MIT PhD · Brooklyn, NY</p>
+      <div class="hero-links animate animate-d5">
+        <a href="https://www.linkedin.com/in/geopapa/" target="_blank" rel="noopener" class="hero-link">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          LinkedIn
+        </a>
+        <a href="https://github.com/geopapa11" target="_blank" rel="noopener" class="hero-link">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+          GitHub
+        </a>
+        <a href="https://medium.com/@gio.fou" target="_blank" rel="noopener" class="hero-link">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.54 12a6.8 6.8 0 01-6.77 6.82A6.8 6.8 0 010 12a6.8 6.8 0 016.77-6.82A6.8 6.8 0 0113.54 12zM20.96 12c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42M24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12z"/></svg>
+          Medium
+        </a>
+        <a href="mailto:giorgos@kubbly.com" class="hero-link">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M1.5 8.67v8.58a3 3 0 003 3h15a3 3 0 003-3V8.67l-8.928 5.493a3 3 0 01-3.144 0L1.5 8.67z"/><path d="M22.5 6.908V6.75a3 3 0 00-3-3h-15a3 3 0 00-3 3v.158l9.714 5.978a1.5 1.5 0 001.572 0L22.5 6.908z"/></svg>
+          Email
+        </a>
+      </div>
+    </section>
+
+    <!-- What drives me -->
+    <section class="manifesto animate animate-d6">
+      <div class="divider-short"></div>
+      <p class="manifesto-text">
+        I'm building the future of <span class="highlight">conversational commerce</span> — making apps obsolete by letting people order, book, and buy through a simple text message on RCS and WhatsApp.
+      </p>
+      <p class="manifesto-sub">
+        I love wearing different hats, deep-diving into hard problems, and shipping products that scale. 10+ years in ML — from trading floors at Goldman Sachs to Amazon's catalog systems to building AI agents that power commerce through conversation. First place among 600+ contestants in Cleanlab's Data-centric AI competition. Fascinated by what happens when you put LLMs in the hands of real businesses. Always open to <a href="mailto:giorgos@kubbly.com">collaborating</a>.
+      </p>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- Experience -->
+    <section class="section" id="experience">
+      <h2 class="section-label">Experience</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <span class="timeline-date">2024 — Present</span>
+          <div class="timeline-content">
+            <h3>Co-Founder & CTO</h3>
+            <p class="timeline-org">Kubbly</p>
+            <p class="timeline-desc">Built conversational agents that handle reservations and orders end-to-end. Built recommendation models and predictive re-engagement algorithms. Scaled from MVP to comprehensive platform with 98%+ order accuracy.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <span class="timeline-date">2023</span>
+          <div class="timeline-content">
+            <h3>Co-Founder & CTO</h3>
+            <p class="timeline-org">Jori AI</p>
+            <p class="timeline-desc">Built MVP for automated garment analysis — extracting brand, color, category, and defects from images. Created multimodal pricing estimation system using visual and textual similarity matching.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <span class="timeline-date">2020 — 2023</span>
+          <div class="timeline-content">
+            <h3>Senior Applied Scientist</h3>
+            <p class="timeline-org">Amazon</p>
+            <p class="timeline-desc">Developed classification and deduplication models at scale. Published at ICBK and Pretrain@KDD. Won 5 internal ML competitions. Taught ML University courses and conducted 30+ scientist interviews.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <span class="timeline-date">2018 — 2020</span>
+          <div class="timeline-content">
+            <h3>Chief Data Scientist</h3>
+            <p class="timeline-org">Qloo Inc</p>
+            <p class="timeline-desc">Built cross-domain recommendation system improving recall@20 by 69%. Product selected as finalist for LVMH Innovation Award at VivaTech 2019. Managed data science team and led recruitment.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <span class="timeline-date">2015 — 2018</span>
+          <div class="timeline-content">
+            <h3>Vice President</h3>
+            <p class="timeline-org">Goldman Sachs</p>
+            <p class="timeline-desc">Designed predictive models for US corporate bond liquidity (86% precision). Built recommendation systems for financial products. Deployed models on trading screens and daily reports for sales desks.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Publications -->
+    <section class="section" id="publications">
+      <h2 class="section-label">Selected Research</h2>
+      <div class="pub-list">
+        <div class="pub-item">
+          <p class="pub-title">Adaptive Belief Propagation</p>
+          <span class="pub-venue">ICML</span> · <span class="pub-year">2015</span>
+        </div>
+        <div class="pub-item">
+          <p class="pub-title">Few-shot Learning Model for Product Attribute Extraction</p>
+          <span class="pub-venue">Pretrain@KDD</span> · <span class="pub-year">2021</span>
+        </div>
+        <div class="pub-item">
+          <p class="pub-title">Attribute Similarity and Relevance-Based Product Schema Matching</p>
+          <span class="pub-venue">ICBK</span> · <span class="pub-year">2021</span>
+        </div>
+        <div class="pub-item">
+          <p class="pub-title">On the Complexity of Information Planning in Gaussian Models</p>
+          <span class="pub-venue">IEEE ICASSP</span> · <span class="pub-year">2015</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section class="section" id="education">
+      <h2 class="section-label">Education</h2>
+      <div>
+        <div class="edu-item">
+          <div class="edu-header">
+            <span class="edu-school">Massachusetts Institute of Technology — PhD</span>
+            <span class="edu-date">2010 — 2015</span>
+          </div>
+          <p class="edu-detail">Electrical Engineering and Computer Science (GPA: 4.7/5.0)</p>
+          <p class="edu-thesis">Thesis: "Theoretical Guarantees and Complexity Reduction in Information Planning"</p>
+        </div>
+        <div class="edu-item">
+          <div class="edu-header">
+            <span class="edu-school">Massachusetts Institute of Technology — MSc</span>
+            <span class="edu-date">2007 — 2010</span>
+          </div>
+          <p class="edu-detail">Electrical Engineering and Computer Science</p>
+        </div>
+        <div class="edu-item">
+          <div class="edu-header">
+            <span class="edu-school">Aristotle University of Thessaloniki — Diploma</span>
+            <span class="edu-date">2001 — 2007</span>
+          </div>
+          <p class="edu-detail">Electrical and Computer Engineering (GPA: 9.3/10.0)</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <span class="footer-text">&copy; 2026 Giorgos Papachristoudis</span>
+      <div class="footer-links">
+        <a href="https://www.linkedin.com/in/geopapa/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/geopapa11" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://medium.com/@gio.fou" target="_blank" rel="noopener">Medium</a>
+        <a href="https://kubbly.ai/" target="_blank" rel="noopener">Kubbly</a>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    // Scroll-triggered reveal for sections below the fold
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.section').forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(20px)';
+      el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>
